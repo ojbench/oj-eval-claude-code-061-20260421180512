@@ -69,9 +69,17 @@ void test_arithmetic() {
     complex e = a * b; // (1+2i)(3+4i) = 3 + 4i + 6i - 8 = -5 + 10i
     assert(e.real() == -5 && e.imag() == 10);
 
+    complex a_copy = a;
+    a_copy *= b;
+    assert(a_copy.real() == -5 && a_copy.imag() == 10);
+
     complex f = complex(1, 2) / complex(3, 4);
     // (1+2i)/(3+4i) = (1+2i)(3-4i)/25 = (3 - 4i + 6i + 8)/25 = (11 + 2i)/25 = 0.44 + 0.08i
     assert(sign(f.real() - 0.44) == 0 && sign(f.imag() - 0.08) == 0);
+
+    complex f_copy = a;
+    f_copy /= b;
+    assert(sign(f_copy.real() - 0.44) == 0 && sign(f_copy.imag() - 0.08) == 0);
 
     complex g = -a;
     assert(g.real() == -1 && g.imag() == -2);

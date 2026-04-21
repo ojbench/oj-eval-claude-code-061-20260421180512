@@ -64,9 +64,10 @@ public:
     return *this;
   }
   complex &operator*=(const complex &rhs) {
-    double old_a = a;
-    a = a * rhs.a - b * rhs.b;
-    b = old_a * rhs.b + b * rhs.a;
+    double next_a = a * rhs.a - b * rhs.b;
+    double next_b = a * rhs.b + b * rhs.a;
+    a = next_a;
+    b = next_b;
     return *this;
   }
   complex &operator/=(const complex &rhs) {
@@ -74,9 +75,10 @@ public:
     if (sign(rhs.a) == 0 && sign(rhs.b) == 0) {
       throw divided_by_zero();
     }
-    double old_a = a;
-    a = (a * rhs.a + b * rhs.b) / den;
-    b = (b * rhs.a - a * rhs.b) / den;
+    double next_a = (a * rhs.a + b * rhs.b) / den;
+    double next_b = (b * rhs.a - a * rhs.b) / den;
+    a = next_a;
+    b = next_b;
     return *this;
   }
 
